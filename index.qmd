@@ -22,8 +22,21 @@ When you click the **Render** button a document will be generated that includes 
 You can add options to executable code like this
 
 ```{webr}
-#| echo: false
-2 * 2
+library(ggplot2)
+
+penguins |> 
+  ggplot() +
+  aes(
+    x = bill_dep,
+    y = bill_len
+  ) +
+  geom_point() +
+  theme_bw() +
+  labs(
+    title = "Forme du bec des pingouins",
+    x = "largeur du bec (mm)",
+    y = "longueur du bec (mm)"
+  )
 ```
 
 The `echo: false` option disables the printing of code (only output is displayed).
